@@ -98,9 +98,9 @@ async function getDatas()
 			if ( student[0] != char || cellStudentNameList.textContent.includes(student) ) return;
 			cellStudentNameList.innerHTML = `
 				<tr id="s-${ studentCount }">
-					<td>${ studentCount + 1 }<td/>
-					<td>${ student.replaceAll('_', ' ') }<td/>
-					<td>CPE-${ sectionParam[0] }${ numberNotation }<td/>
+					<td>${ studentCount + 1 }</td>
+					<td>${ student.replaceAll('_', ' ') }</td>
+					<td>CPE-${ sectionParam[0] }${ numberNotation }</td>
 				<tr/>
 			`;
 			// const cellStudentMarkEntry = document.getElementById(`s-${ studentCount }`);
