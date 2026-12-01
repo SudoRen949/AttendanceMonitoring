@@ -95,11 +95,12 @@ async function getDatas()
 
 	Array.from(letters).forEach((char, index) => {
 		listOfStudentsData.forEach((student, index) => {
-			if ( student[0] != char || cellStudentNameList.textContent.includes(student) ) return;
+			const splittedStudentData = student.split('-');
+			if ( splittedStudentData[0][0] != char || cellStudentNameList.textContent.includes(splittedStudentData[0]) ) return;
 			cellStudentNameList.innerHTML = `
 				<tr id="s-${ studentCount }">
 					<td>${ studentCount + 1 }</td>
-					<td>${ student.replaceAll('_', ' ') }</td>
+					<td>${ splittedStudentData[0].replaceAll('_', ' ') }</td>
 					<td>CPE ${ sectionParam[0] }${ numberNotation } Year</td>
 				<tr/>
 			`;
