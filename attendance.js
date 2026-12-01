@@ -23,12 +23,14 @@ async function getDatas()
 	) return;
 
 	// get selected class code
+	
 	const classCodeResponse = await fetch(`${ url }/${ sectionParam }/${ subjectParam }`);
 	if ( !classCodeResponse.ok ) return;
 	const classCodeData = (await classCodeResponse.text()).split(" | ");
 	if ( classCodeData.length === 0 ) return;
 	
 	// get the list of enrolled students in that section
+	
 	const listOfStudentsResponse = await fetch(`${ url }/${ sectionParam }/zNames`);
 	if ( !listOfStudentsResponse.ok ) return;
 	const listOfStudentsData = (await listOfStudentsResponse.text()).split(',');
@@ -48,7 +50,28 @@ async function getDatas()
 	});
 
 	// display the list of student in alphabetical order
-	let studentCount = 0;
+	
+	let studentCount = 0, numberNotation;
+	
+	switch ( parseInt(sectionParam[0]) ) {
+		case 1:
+			numberNotation = "st";
+			break;
+		case 2:
+			numberNotation = "nd";
+			break;
+		case 3:
+			numberNotation = "rd";
+			break;
+		case 4:
+		case 5:
+		case 6:
+			numberNotation = "th";
+			break;
+		default:
+			break;
+	}
+
 	Array.from(letters).forEach((char, index) => {
 		listOfStudentsData.forEach((student, index) => {
 			if ( student[0] != char || cellStudentNameList.textContent.includes(student) ) return;
@@ -56,9 +79,11 @@ async function getDatas()
 				<tr id="s-${ studentCount }">
 					<td>${ studentCount + 1 }<td/>
 					<td>${ student.replaceAll('_', ' ') }<td/>
-					<td>CPE-${ sectionParam[0] }${ ( sectionParam[0] == '1' ) ? "st" : ( sectionParam[0] == '2' ) ? "nd" : ( sectionParam[0] == '3' ) ? "rd" : ( parseInt(sectionParam[0]) >= 4 ) ? "th" }<td/>
+					<td>CPE-${ sectionParam[0] }${ numberNotation }<td/>
 				<tr/>
 			`;
+			const cellStudentMarkEntry = document.getElementById(`s-${ studentCount }`);
+			for ( var i = 0; i < 10; ++i ) cellStudentMarkEntry.innerHTML += `<td id="m-${ studentCount }${ i }"><td/>`;
 			studentCount++;
 		});
 	});
