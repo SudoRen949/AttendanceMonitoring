@@ -102,7 +102,7 @@ async function getDatas()
 					<td>${ studentCount + 1 }</td>
 					<td>${ splittedStudentData[0].replaceAll('_', ' ') }</td>
 					<td>CPE ${ sectionParam[0] }${ numberNotation } Year</td>
-				<tr/>
+				</tr>
 			`;
 			// let studentMark = "absent";
 			// if ( attendanceListData[dateParam]?.[sectionParam]?.[subjectParam]?.includes(student) ) studentMark = "present";
