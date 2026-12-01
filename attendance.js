@@ -115,7 +115,7 @@ async function getDatas()
 	studentList.forEach((student, studentIndex) => {
 		Object.entries(attendanceListData).forEach(([key, value], dateIndex) => {
 			let attendanceMark = attendanceListData[key]?.[sectionParam]?.[subjectParam]?.includes(student);
-			document.getElementById(`m-${ studentIndex }${ dateIndex }`).innerText = ( attendanceMark ) ? "&#10004;" : "&#10005;";
+			document.getElementById(`m-${ studentIndex }${ dateIndex }`).innerHTML = ( attendanceMark ) ? "&#10004;" : "&#10005;";
 		});
 	});
 
