@@ -1,4 +1,4 @@
-// sample url amsys.wasmer.app/?sec=4C&subc=CPE412&dt=mm-dd-yyyy
+// sample url amsys.wasmer.app/?sec=4C&sub=CPE412&dt=mm-dd-yyyy
 
 const url = "https://amsys-3.vercel.app/api";
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // used for alphabetical ordering
@@ -14,6 +14,8 @@ const cellSchedule = document.getElementById("schedule");
 const cellCourse = document.getElementById("course");
 const cellBuilding = document.getElementById("building");
 const cellStudentNameList = document.getElementById("page-rows");
+
+let studentList = [];
 
 async function getDatas()
 {
@@ -35,6 +37,21 @@ async function getDatas()
 	if ( !listOfStudentsResponse.ok ) return;
 	const listOfStudentsData = (await listOfStudentsResponse.text()).split(',');
 	if ( listOfStudentsData.length === 0 ) return;
+
+	// get the attendance list from the last 10 days
+
+	const attendanceListResponse = await fetch(`${ url }/zAttendance`);
+	if ( !attendanceListResponse.ok ) return;
+	const attendanceListData = await attendanceListResponse.json();
+	if ( Object.keys(attendanceListData).length === 0 ) return;
+
+	// fill in attendance dates
+
+	Object.entries(attendanceListData).forEach(([key, value], index) => {
+		document.getElementById(`date-${ index }`).innerText = key;
+	});
+	
+	// fill in office, subject, couse code, class schedule & building/room information
 
 	cellSchedule.innerHTML = "";
 	cellBuilding.innerText = "";
@@ -82,10 +99,19 @@ async function getDatas()
 					<td>CPE-${ sectionParam[0] }${ numberNotation }<td/>
 				<tr/>
 			`;
-			const cellStudentMarkEntry = document.getElementById(`s-${ studentCount }`);
+			// const cellStudentMarkEntry = document.getElementById(`s-${ studentCount }`);
+			// let studentMark = "absent";
+			// if ( attendanceListData[dateParam]?.[sectionParam]?.[subjectParam]?.includes(student) ) studentMark = "present";
 			for ( var i = 0; i < 10; ++i ) cellStudentMarkEntry.innerHTML += `<td id="m-${ studentCount }${ i }"><td/>`;
+			studentList.
 			studentCount++;
 		});
+	});
+
+	// fill in attendance remarks of each students
+
+	Object.entries(attendanceListData).forEach(([key, value], index) => {
+		
 	});
 
 	// get all attendance data
