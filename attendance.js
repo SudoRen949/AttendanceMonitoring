@@ -48,8 +48,19 @@ async function getDatas()
 	});
 
 	// display the list of student in alphabetical order
+	let studentCount = 0;
 	Array.from(letters).forEach((char, index) => {
-		listOfStudentsData.forEach()
+		listOfStudentsData.forEach((student, index) => {
+			if ( student[0] != char || cellStudentNameList.textContent.includes(student) ) return;
+			cellStudentNameList.innerHTML = `
+				<tr id="s-${ studentCount }">
+					<td>${ studentCount + 1 }<td/>
+					<td>${ student.replaceAll('_', ' ') }<td/>
+					<td>CPE-${ sectionParam[0] }${ ( sectionParam[0] == '1' ) ? "st" : ( sectionParam[0] == '2' ) ? "nd" : ( sectionParam[0] == '3' ) ? "rd" : ( parseInt(sectionParam[0]) >= 4 ) ? "th" }<td/>
+				<tr/>
+			`;
+			studentCount++;
+		});
 	});
 
 	// get all attendance data
