@@ -66,7 +66,7 @@ async function getDatas()
 			if ( idx == splittedData.length-1 ) return;
 			cellSchedule.innerHTML += `${ sd } `;
 		})
-		if ( cellBuilding.textContent.length > 0 ) cellBuilding.innerText += ', ';
+		if ( cellBuilding.textContent.length > 0 ) cellBuilding.innerText += ", ";
 		cellBuilding.innerText += splittedData[splittedData.length-1].replaceAll('_', '-');
 	});
 
