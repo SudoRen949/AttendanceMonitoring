@@ -104,8 +104,6 @@ async function getDatas()
 					<td>CPE ${ sectionParam[0] }${ numberNotation } Year</td>
 				</tr>
 			`;
-			// let studentMark = "absent";
-			// if (  ) studentMark = "present";
 			for ( var i = 0; i < 10; ++i ) document.getElementById(`s-${ studentCount }`).innerHTML += `<td id="m-${ studentCount }${ i }"></td>`;
 			studentList.push(student);
 			studentCount++;
