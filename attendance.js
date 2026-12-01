@@ -96,8 +96,8 @@ async function getDatas()
 	Array.from(letters).forEach((char, index) => {
 		listOfStudentsData.forEach((student, index) => {
 			const splittedStudentData = student.split('-');
-			if ( splittedStudentData[0][0] != char || cellStudentNameList.textContent.includes(splittedStudentData[0]) ) return;
-			cellStudentNameList.innerHTML = `
+			if ( splittedStudentData[0][0] !== char || cellStudentNameList.textContent.includes(splittedStudentData[0]) ) return;
+			cellStudentNameList.innerHTML += `
 				<tr id="s-${ studentCount }">
 					<td>${ studentCount + 1 }</td>
 					<td>${ splittedStudentData[0].replaceAll('_', ' ') }</td>
