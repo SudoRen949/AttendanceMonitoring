@@ -107,7 +107,6 @@ async function getDatas()
 			// let studentMark = "absent";
 			// if ( attendanceListData[dateParam]?.[sectionParam]?.[subjectParam]?.includes(student) ) studentMark = "present";
 			for ( var i = 0; i < 10; ++i ) document.getElementById(`s-${ studentCount }`).innerHTML += `<td id="m-${ studentCount }${ i }"></td>`;
-			studentList.
 			studentCount++;
 		});
 	});
