@@ -1,12 +1,21 @@
 const url = "https://amsys-3.vercel.app/api";
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // used for alphabetical ordering
 
+const params = new URLSearchParams(window.location.search);
+
 async function getDatas()
 {
+	// get all attendance data
 	const response = await fetch(`${ url }/zQRInformation`);
 	if ( !response.ok ) return;
 	const data = await response.text();
 	if ( data.length == 0 ) return;
+	// get selected class code
+	const classCodeResponse = await fetch(`${ url }/${ params.get("sec") }/${ params.get("sub") }`);
+	if ( !classCodeResponse.ok ) return;
+	const classCodeData = await classCodeResponse.text();
+	
+	
 	// student lists
 	const newData = data.split(',');
 	const rows = document.getElementById("page-rows");
@@ -38,10 +47,6 @@ async function getDatas()
 					<td>${ newData[newData.length-4] }</td>
 				</tr>
 			`;
-			// // adds empty cells for the attendance markings
-			// for ( let k = 0; k < 10; ++k ) {
-			// 	document.getElementById(`s-${j+1}`).innerHTML += `<td id="a-${j+1}${k+1}"></td>`;
-			// }
 		}
 	}
 	// date rows
