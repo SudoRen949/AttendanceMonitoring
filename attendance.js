@@ -107,15 +107,18 @@ async function getDatas()
 			// let studentMark = "absent";
 			// if ( attendanceListData[dateParam]?.[sectionParam]?.[subjectParam]?.includes(student) ) studentMark = "present";
 			for ( var i = 0; i < 10; ++i ) document.getElementById(`s-${ studentCount }`).innerHTML += `<td id="m-${ studentCount }${ i }"></td>`;
+			studentList.push(student);
 			studentCount++;
 		});
 	});
 
 	// fill in attendance remarks of each students
 
-	Object.entries(attendanceListData).forEach(([key, value], index) => {
+	// studentList.forEach()
+
+	// Object.entries(attendanceListData).forEach(([key, value], index) => {
 		
-	});
+	// });
 
 	// get all attendance data
 	// const attendanceQRResponse = await fetch(`${ url }/zGeneratedURLParam`);
