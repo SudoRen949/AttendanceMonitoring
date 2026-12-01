@@ -27,15 +27,6 @@ async function getDatas()
 	if ( !classCodeResponse.ok ) return;
 	const classCodeData = (await classCodeResponse.text()).split(" | ");
 	if ( classCodeData.length === 0 ) return;
-
-	cellCourse.innerText = subjectParam;
-	cellSubject.innerText = classCodeData[classCodeData.length-1];
-	
-	cellSchedule.innerHTML = "";
-	classCodeData.forEach((data, index) => {
-		if ( index == classCodeData.length-1 ) return;
-		cellSchedule.innerHTML += `<br/>${ data.replaceAll(',', ' ') }`;
-	});
 	
 	// get the list of enrolled students in that section
 	const listOfStudentsResponse = await fetch(`${ url }/${ sectionParam }/zNames`);
@@ -43,8 +34,22 @@ async function getDatas()
 	const listOfStudentsData = (await listOfStudentsResponse.text()).split(',');
 	if ( listOfStudentsData.length === 0 ) return;
 
-	listOfStudentsData.forEach((student, index) => {
+	cellSchedule.innerHTML = "";
+	cellBuilding.innerText = "";
+	cellCourse.innerText = subjectParam;
+	cellSubject.innerText = classCodeData[classCodeData.length-1];
 
+	classCodeData.forEach((data, index) => {
+		if ( index == classCodeData.length-1 ) return;
+		cellSchedule.innerHTML += `<br/>${ data.replaceAll(',', ' ') }`;
+		const splittedData = data.split(',');
+		if ( cellBuilding.textContent.length > 0 ) cellBuilding.innerText += ', ';
+		cellBuilding.innerText += splittedData[splittedData.length-1].replaceAll('_', '-');
+	});
+
+	// display the list of student in alphabetical order
+	Array.from(letters).forEach((char, index) => {
+		listOfStudentsData.forEach()
 	});
 
 	// get all attendance data
