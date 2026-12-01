@@ -100,13 +100,12 @@ async function getDatas()
 				<tr id="s-${ studentCount }">
 					<td>${ studentCount + 1 }</td>
 					<td>${ student.replaceAll('_', ' ') }</td>
-					<td>CPE-${ sectionParam[0] }${ numberNotation }</td>
+					<td>CPE ${ sectionParam[0] }${ numberNotation } Year</td>
 				<tr/>
 			`;
-			// const cellStudentMarkEntry = document.getElementById(`s-${ studentCount }`);
 			// let studentMark = "absent";
 			// if ( attendanceListData[dateParam]?.[sectionParam]?.[subjectParam]?.includes(student) ) studentMark = "present";
-			for ( var i = 0; i < 10; ++i ) cellStudentMarkEntry.innerHTML += `<td id="m-${ studentCount }${ i }"></td>`;
+			for ( var i = 0; i < 10; ++i ) document.getElementById(`s-${ studentCount }`).innerHTML += `<td id="m-${ studentCount }${ i }"></td>`;
 			studentList.
 			studentCount++;
 		});
