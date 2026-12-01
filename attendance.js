@@ -60,8 +60,12 @@ async function getDatas()
 
 	classCodeData.forEach((data, index) => {
 		if ( index == classCodeData.length-1 ) return;
-		cellSchedule.innerHTML += `<br/>${ data.replaceAll(',', ' ') }`;
 		const splittedData = data.split(',');
+		cellSchedule.innerHTML += `<br/>`;
+		splittedData.forEach((sd, idx) => {
+			if ( idx == splittedData.length-1 ) return;
+			cellSchedule.innerHTML += `${ sd } `;
+		})
 		if ( cellBuilding.textContent.length > 0 ) cellBuilding.innerText += ', ';
 		cellBuilding.innerText += splittedData[splittedData.length-1].replaceAll('_', '-');
 	});
