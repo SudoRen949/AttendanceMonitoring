@@ -105,7 +105,7 @@ async function getDatas()
 				</tr>
 			`;
 			// let studentMark = "absent";
-			// if ( attendanceListData[dateParam]?.[sectionParam]?.[subjectParam]?.includes(student) ) studentMark = "present";
+			// if (  ) studentMark = "present";
 			for ( var i = 0; i < 10; ++i ) document.getElementById(`s-${ studentCount }`).innerHTML += `<td id="m-${ studentCount }${ i }"></td>`;
 			studentList.push(student);
 			studentCount++;
@@ -114,11 +114,12 @@ async function getDatas()
 
 	// fill in attendance remarks of each students
 
-	// studentList.forEach()
-
-	// Object.entries(attendanceListData).forEach(([key, value], index) => {
-		
-	// });
+	studentList.forEach((student, studentIndex) => {
+		Object.entries(attendanceListData).forEach(([key, value], dateIndex) => {
+			let attendanceMark = attendanceListData[key]?.[sectionParam]?.[subjectParam]?.includes(student);
+			document.getElementById(`m-${ studentIndex }${ dateIndex }`).innerText = ( attendanceMark ) ? "&#10004;" : "&#10005;";
+		});
+	});
 
 	// get all attendance data
 	// const attendanceQRResponse = await fetch(`${ url }/zGeneratedURLParam`);
