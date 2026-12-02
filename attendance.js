@@ -119,9 +119,9 @@ async function getDatas()
 		});
 	});
 
-	// go to print preview automatically
+	// go to download as pdf page automatically
 
-	setTimeout(() => document.getElementById("printButton").click(), 1000);
+	setTimeout(() => document.getElementById("printButton").click(), 2000);
 }
 
 getDatas();
