@@ -118,6 +118,10 @@ async function getDatas()
 			document.getElementById(`m-${ studentIndex }${ dateIndex }`).innerHTML = ( attendanceMark ) ? "&#10004;" : "&#10005;";
 		});
 	});
+
+	// go to print preview automatically
+
+	setTimeout(() => document.getElementById("printButton").click(), 1000);
 }
 
 getDatas();
