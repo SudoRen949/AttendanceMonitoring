@@ -6,10 +6,13 @@
         <title>Attendance and Punctuality Monitoring Sheet</title>
         <link rel="stylesheet" type="text/css" href="attendance.css">
         <script src="attendance.js" defer></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     </head>
+
     <body>
-        <section class="page">
-            <button id="printButton" type="button" onclick="window.print()" style="height: 32px;">Download Softcopy</button>
+        <button id="printButton" type="button" onclick="saveSoftcopy()" style="height: 32px; margin-left: 20mm;">Download Softcopy</button>
+
+        <section id="mainPage" class="page">
             <header class="header">
                 <img src="header.png" alt="USTP header" height="155"/>
             </header>

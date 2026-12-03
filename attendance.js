@@ -121,7 +121,22 @@ async function getDatas()
 
 	// go to download as pdf page automatically
 
-	setTimeout(() => document.getElementById("printButton").click(), 2000);
+	// setTimeout(() => document.getElementById("printButton").click(), 2000);
+}
+
+function saveSoftcopy()
+{
+	const e = document.getElementById("mainPage");
+	const options = {
+		margin: 0,
+		filename: `attendance-report-${ new Date().toISOString().split('T')[0] }.pdf`,
+		image: { type: 'jpeg', quality: 0.98 },
+		html2canvas: { scale: 2, useCORS: true },
+		jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
+		pagebreak: { mode: [ 'avoid-all', 'css', 'legacy' ] }
+	};
+
+	html2pdf().set(options).from(e).save();
 }
 
 getDatas();
