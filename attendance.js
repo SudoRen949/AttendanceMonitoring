@@ -128,7 +128,7 @@ function saveSoftcopy()
 {
 	const e = document.getElementById("mainPage");
 	const options = {
-		margin: 0,
+		margin: [ 10, 10, 10, 10 ],
 		filename: `attendance-report-${ new Date().toISOString().split('T')[0] }.pdf`,
 		image: { type: 'jpeg', quality: 0.98 },
 		html2canvas: { scale: 2, useCORS: true },
