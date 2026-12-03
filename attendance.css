@@ -216,6 +216,7 @@ h1 {
     min-height: 210mm;
     margin: 10mm auto;
     padding: 10mm;
+    padding-top: 5mm;
     background: white;
     box-shadow: 0 0 5px #aaa;
   }
