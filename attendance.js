@@ -121,7 +121,7 @@ async function getDatas()
 
 	// go to download as pdf page automatically
 
-	setTimeout(saveSoftcopy, 2000);
+	setTimeout(saveSoftcopy, 1000);
 }
 
 function saveSoftcopy()

@@ -1,6 +1,5 @@
 @page {
   size: A4 landscape;
-  /* margin: 10mm; */
   margin: 10mm;
 }
 
@@ -19,12 +18,7 @@ body {
   width: 100%;
   min-height: 190mm;
   position: relative;
-  /* page-break-after: always; */
-}
-
-.basta {
-  padding: 1mm;
-  padding-bottom: 10mm;
+  page-break-after: always;
 }
 
 .page:last-child {
@@ -216,7 +210,6 @@ h1 {
     min-height: 210mm;
     margin: 10mm auto;
     padding: 10mm;
-    padding-top: 5mm;
     background: white;
     box-shadow: 0 0 5px #aaa;
   }
@@ -224,11 +217,7 @@ h1 {
 
 @media print {
   .page {
-    /* min-height: 190mm; */
-    min-height: 80mm;
+    min-height: 190mm;
     padding: 0;
-  }
-  .basta {
-    padding: 1mm;
   }
 }
