@@ -84,7 +84,7 @@ async function getDatas()
 			break;
 	}
 
-	for ( let i = 0; i < 2; ++i )
+	for ( let i = 0; i < 3; ++i )
 	{
 		// fill in attendance dates
 
@@ -144,4 +144,18 @@ function saveSoftcopy()
 	html2pdf().set(options).from(e).save();
 }
 
-getDatas();
+function addBlankRows(element, rows)
+{
+	tbody = document.getElementById(element);
+	for ( let i = 0; i < rows; ++i ) {
+		const row = document.createElement("tr");
+		for ( let j = 0; j < 13; ++j ) {
+			row.appendChild(document.createElement("td"));
+		}
+		tbody.appendChild(row);
+	}
+}
+
+// getDatas();
+addBlankRows("page-one-rows",10);
+addBlankRows("page-two-rows",32);
