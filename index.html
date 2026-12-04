@@ -12,7 +12,7 @@
     <body>
         <button id="printButton" type="button" onclick="saveSoftcopy()" style="height: 32px; margin-left: 30mm; margin-top: 10mm;">Download Softcopy</button>
 
-        <section id="mainPage" class="page">
+        <section id="page0" class="page">
             <header class="header">
                 <img src="header.png" alt="USTP header" height="155"/>
             </header>
@@ -43,6 +43,40 @@
                 </tr>
             </table>
 
+            <table class="attendance">
+                <colgroup>
+                    <col class="number-col">
+                    <col class="name-col">
+                    <col class="course-col">
+                    <col class="check-col" span="10">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th rowspan="2">No.</th>
+                        <th rowspan="2">Name of Student</th>
+                        <th rowspan="2">Course &amp; Year</th>
+                        <th colspan="10" class="instruction">
+                            Indicate the date and put a checkmark if student is present
+                        </th>
+                    </tr>
+                    <tr id="dateRow" class="date-row">
+                        <th id="date-0"></th>
+                        <th id="date-1"></th>
+                        <th id="date-2"></th>
+                        <th id="date-3"></th>
+                        <th id="date-4"></th>
+                        <th id="date-5"></th>
+                        <th id="date-6"></th>
+                        <th id="date-7"></th>
+                        <th id="date-8"></th>
+                        <th id="date-9"></th>
+                    </tr>
+                </thead>
+                <tbody id="page-rows"></tbody>
+            </table>
+        </section>
+
+        <section class="page continuation">
             <table class="attendance">
                 <colgroup>
                     <col class="number-col">
