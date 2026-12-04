@@ -13,7 +13,6 @@ const cellSubject = document.getElementById("subject");
 const cellSchedule = document.getElementById("schedule");
 const cellCourse = document.getElementById("course");
 const cellBuilding = document.getElementById("building");
-const cellStudentNameList = document.getElementById("page-rows");
 
 let studentList = [];
 
@@ -44,12 +43,6 @@ async function getDatas()
 	if ( !attendanceListResponse.ok ) return;
 	const attendanceListData = await attendanceListResponse.json();
 	if ( Object.keys(attendanceListData).length === 0 ) return;
-
-	// fill in attendance dates
-
-	Object.entries(attendanceListData).forEach(([key, value], index) => {
-		document.getElementById(`date-${ index }`).innerText = key;
-	});
 	
 	// fill in office, subject, couse code, class schedule & building/room information
 
@@ -69,8 +62,6 @@ async function getDatas()
 		if ( cellBuilding.textContent.length > 0 ) cellBuilding.innerText += ", ";
 		cellBuilding.innerText += splittedData[splittedData.length-1].replaceAll('_', '-');
 	});
-
-	// display the list of student in alphabetical order
 	
 	let studentCount = 0, numberNotation;
 	
@@ -93,32 +84,45 @@ async function getDatas()
 			break;
 	}
 
-	Array.from(letters).forEach((char, index) => {
-		listOfStudentsData.forEach((student, index) => {
-			if ( index > 9 ) return;
-			const splittedStudentData = student.split('-');
-			if ( splittedStudentData[0][0] !== char || cellStudentNameList.textContent.includes(splittedStudentData[0]) ) return;
-			cellStudentNameList.innerHTML += `
-				<tr id="s-${ studentCount }">
-					<td>${ studentCount + 1 }</td>
-					<td>${ splittedStudentData[0].replaceAll('_', ' ') }</td>
-					<td>CPE ${ sectionParam[0] }${ numberNotation } Year</td>
-				</tr>
-			`;
-			for ( var i = 0; i < 10; ++i ) document.getElementById(`s-${ studentCount }`).innerHTML += `<td id="m-${ studentCount }${ i }"></td>`;
-			studentList.push(student);
-			studentCount++;
-		});
-	});
+	for ( let i = 0; i < 2; ++i )
+	{
+		// fill in attendance dates
 
-	// fill in attendance remarks of each students
-
-	studentList.forEach((student, studentIndex) => {
-		Object.entries(attendanceListData).forEach(([key, value], dateIndex) => {
-			let attendanceMark = attendanceListData[key]?.[sectionParam]?.[subjectParam]?.indexOf(`${ student }-Time`) != -1;
-			document.getElementById(`m-${ studentIndex }${ dateIndex }`).innerHTML = ( attendanceMark ) ? "&#10004;" : "&#10005;";
+		Object.entries(attendanceListData).forEach(([key, value], index) => {
+			document.getElementById(`date-${ index }${ i+1 }`).innerText = key;
 		});
-	});
+
+		// display the list of student in alphabetical order
+
+		const cellStudentNameList = document.getElementById(`page-rows${ i+1 }`);
+
+		Array.from(letters).forEach((char, index) => {
+			listOfStudentsData.forEach((student, index) => {
+				if ( ( i == 0 && index > 9 ) || ( i == 1 && index < 10 ) ) return;
+				const splittedStudentData = student.split('-');
+				if ( splittedStudentData[0][0] !== char || cellStudentNameList.textContent.includes(splittedStudentData[0]) ) return;
+				cellStudentNameList.innerHTML += `
+					<tr id="s-${ studentCount }${ i+1 }">
+						<td>${ studentCount + 1 }</td>
+						<td>${ splittedStudentData[0].replaceAll('_', ' ') }</td>
+						<td>CPE ${ sectionParam[0] }${ numberNotation } Year</td>
+					</tr>
+				`;
+				for ( var j = 0; j < 10; ++j ) document.getElementById(`s-${ studentCount }${ i+1 }`).innerHTML += `<td id="m-${ studentCount }${ j }_${ i+1 }"></td>`;
+				studentList.push(student);
+				studentCount++;
+			});
+		});
+
+		// fill in attendance remarks of each students
+
+		studentList.forEach((student, studentIndex) => {
+			Object.entries(attendanceListData).forEach(([key, value], dateIndex) => {
+				let attendanceMark = attendanceListData[key]?.[sectionParam]?.[subjectParam]?.indexOf(`${ student }-Time`) != -1;
+				document.getElementById(`m-${ studentIndex }${ dateIndex }_${ i+1 }`).innerHTML = ( attendanceMark ) ? "&#10004;" : "&#10005;";
+			});
+		});
+	}
 
 	// go to download as pdf page automatically
 
