@@ -4,9 +4,10 @@ const url = "https://amsys-3.vercel.app/api";
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // used for alphabetical ordering
 
 const params = new URLSearchParams(window.location.search);
-const dateParam = params.get("dt");
+const dateParam = params.get("date");
 const sectionParam = params.get("sec");
 const subjectParam = params.get("sub");
+const facultyParam = params.get("faculty");
 
 const cellOffice = document.getElementById("office").innerText = "Computer Engineering Office";
 const cellSubject = document.getElementById("subject");
@@ -57,6 +58,8 @@ async function getDatas()
 	cellBuilding.innerText = "";
 	cellCourse.innerText = subjectParam;
 	cellSubject.innerText = classCodeData[classCodeData.length-1];
+
+	document.getElementById("faculty").innerText = facultyParam;
 
 	classCodeData.forEach((data, index) => {
 		if ( index == classCodeData.length-1 ) return;
