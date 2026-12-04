@@ -128,10 +128,10 @@ function saveSoftcopy()
 {
 	const e = document.getElementById("main-page");
 	const options = {
-		margin: [ 0, 0, 10, 0 ],
-		filename: `${ sectionParam.toLowerCase() }_${ subjectParam.toLowerCase() }_attendance_report_${ new Date().toISOString().split('T')[0] }.pdf`,
-		image: { type: 'jpeg', quality: 0.98 },
-		html2canvas: { scale: 2, useCORS: true },
+		margin: 0.25,
+		filename: `${ sectionParam.toUpperCase() }_${ subjectParam.toUpperCase() }_ATTENDANCE_REPORT_${ new Date().toISOString().split('T')[0] }.pdf`,
+		// image: { type: 'jpeg', quality: 0.98 },
+		// html2canvas: { scale: 2, useCORS: true },
 		jsPDF: { unit: 'mm', format: 'a4', orientation: 'landscape' },
 		pagebreak: { mode: [ 'avoid-all', 'css', 'legacy' ] }
 	};
