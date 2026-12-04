@@ -13,6 +13,7 @@ const cellSubject = document.getElementById("subject");
 const cellSchedule = document.getElementById("schedule");
 const cellCourse = document.getElementById("course");
 const cellBuilding = document.getElementById("building");
+const cellStudentNameList = document.getElementById(`page-rows`);
 
 let studentList = [];
 
@@ -43,6 +44,12 @@ async function getDatas()
 	if ( !attendanceListResponse.ok ) return;
 	const attendanceListData = await attendanceListResponse.json();
 	if ( Object.keys(attendanceListData).length === 0 ) return;
+
+	// fill in attendance dates
+
+	Object.entries(attendanceListData).forEach(([key, value], index) => {
+		document.getElementById(`date-${ index }`).innerText = key;
+	});
 	
 	// fill in office, subject, couse code, class schedule & building/room information
 
@@ -84,45 +91,33 @@ async function getDatas()
 			break;
 	}
 
-	for ( let i = 0; i < 3; ++i )
-	{
-		// fill in attendance dates
+	// display the list of student in alphabetical order
 
-		Object.entries(attendanceListData).forEach(([key, value], index) => {
-			document.getElementById(`date-${ index }${ i+1 }`).innerText = key;
+	Array.from(letters).forEach((char, index) => {
+		listOfStudentsData.forEach((student, index) => {
+			const splittedStudentData = student.split('-');
+			if ( splittedStudentData[0][0] !== char || cellStudentNameList.textContent.includes(splittedStudentData[0]) ) return;
+			cellStudentNameList.innerHTML += `
+				<tr id="s-${ studentCount }">
+					<td>${ studentCount + 1 }</td>
+					<td>${ splittedStudentData[0].replaceAll('_', ' ') }</td>
+					<td>CPE ${ sectionParam[0] }${ numberNotation } Year</td>
+				</tr>
+			`;
+			for ( var j = 0; j < 10; ++j ) document.getElementById(`s-${ studentCount }`).innerHTML += `<td id="m-${ studentCount }${ j }"></td>`;
+			studentList.push(student);
+			studentCount++;
 		});
+	});
 
-		// display the list of student in alphabetical order
+	// fill in attendance remarks of each students
 
-		const cellStudentNameList = document.getElementById(`page-rows${ i+1 }`);
-
-		Array.from(letters).forEach((char, index) => {
-			listOfStudentsData.forEach((student, index) => {
-				if ( ( i == 0 && index > 9 ) || ( i == 1 && index < 10 ) ) return;
-				const splittedStudentData = student.split('-');
-				if ( splittedStudentData[0][0] !== char || cellStudentNameList.textContent.includes(splittedStudentData[0]) ) return;
-				cellStudentNameList.innerHTML += `
-					<tr id="s-${ studentCount }${ i+1 }">
-						<td>${ studentCount + 1 }</td>
-						<td>${ splittedStudentData[0].replaceAll('_', ' ') }</td>
-						<td>CPE ${ sectionParam[0] }${ numberNotation } Year</td>
-					</tr>
-				`;
-				for ( var j = 0; j < 10; ++j ) document.getElementById(`s-${ studentCount }${ i+1 }`).innerHTML += `<td id="m-${ studentCount }${ j }_${ i+1 }"></td>`;
-				studentList.push(student);
-				studentCount++;
-			});
+	studentList.forEach((student, studentIndex) => {
+		Object.entries(attendanceListData).forEach(([key, value], dateIndex) => {
+			let attendanceMark = attendanceListData[key]?.[sectionParam]?.[subjectParam]?.indexOf(`${ student }-Time`) != -1;
+			document.getElementById(`m-${ studentIndex }${ dateIndex }`).innerHTML = ( attendanceMark ) ? "&#10004;" : "&#10005;";
 		});
-
-		// fill in attendance remarks of each students
-
-		studentList.forEach((student, studentIndex) => {
-			Object.entries(attendanceListData).forEach(([key, value], dateIndex) => {
-				let attendanceMark = attendanceListData[key]?.[sectionParam]?.[subjectParam]?.indexOf(`${ student }-Time`) != -1;
-				document.getElementById(`m-${ studentIndex }${ dateIndex }_${ i+1 }`).innerHTML = ( attendanceMark ) ? "&#10004;" : "&#10005;";
-			});
-		});
-	}
+	});
 
 	// go to download as pdf page automatically
 
@@ -144,18 +139,4 @@ function saveSoftcopy()
 	html2pdf().set(options).from(e).save();
 }
 
-function addBlankRows(element, rows)
-{
-	tbody = document.getElementById(element);
-	for ( let i = 0; i < rows; ++i ) {
-		const row = document.createElement("tr");
-		for ( let j = 0; j < 13; ++j ) {
-			row.appendChild(document.createElement("td"));
-		}
-		tbody.appendChild(row);
-	}
-}
-
-// getDatas();
-addBlankRows("page-one-rows",10);
-addBlankRows("page-two-rows",32);
+getDatas();
