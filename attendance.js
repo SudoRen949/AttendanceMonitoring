@@ -133,7 +133,7 @@ function saveSoftcopy()
 		// image: { type: 'jpeg', quality: 0.98 },
 		// html2canvas: { scale: 2, useCORS: true },
 		jsPDF: { unit: 'in', format: 'a4', orientation: 'landscape' },
-		pagebreak: { mode: [ 'css', 'legacy' ], avoid: [ 'tr' ] }
+		pagebreak: { mode: [ 'css', 'legacy' ] }
 	};
 
 	html2pdf().set(options).from(e).save();
