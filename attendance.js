@@ -126,7 +126,7 @@ async function getDatas()
 
 function saveSoftcopy()
 {
-	const e = document.getElementById("mainPage");
+	const e = document.getElementById("main-page");
 	const options = {
 		margin: [ 0, 0, 10, 0 ],
 		filename: `${ sectionParam.toLowerCase() }_${ subjectParam.toLowerCase() }_attendance_report_${ new Date().toISOString().split('T')[0] }.pdf`,
