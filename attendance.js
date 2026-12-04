@@ -128,7 +128,7 @@ function saveSoftcopy()
 {
 	const e = document.getElementById("main-page");
 	const options = {
-		margin: [ 0.5, 0.25, 0.25, 0.25 ],
+		margin: [ 0.15, 0.25, 0.25, 0.25 ],
 		filename: `${ sectionParam.toUpperCase() }_${ subjectParam.toUpperCase() }_ATTENDANCE_REPORT_${ new Date().toISOString().split('T')[0] }.pdf`,
 		// image: { type: 'jpeg', quality: 0.98 },
 		// html2canvas: { scale: 2, useCORS: true },
