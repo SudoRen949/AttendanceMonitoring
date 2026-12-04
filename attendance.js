@@ -48,7 +48,7 @@ async function getDatas()
 	// fill in attendance dates
 
 	Object.entries(attendanceListData).forEach(([key, value], index) => {
-		document.getElementById(`date-${ index }`).innerHTML = `<p>${ key.split('-')[0] }/<br/>${ key.split('-')[1] }/${ key.split('-')[2] }</p>`;
+		document.getElementById(`date-${ index }`).innerHTML = `<p style="margin: 0; font-size: 12px;">${ key.split('-')[1] }/${ key.split('-')[2] }/<br/>${ key.split('-')[0] }</p>`;
 	});
 	
 	// fill in office, subject, couse code, class schedule & building/room information
@@ -119,16 +119,16 @@ async function getDatas()
 		});
 	});
 
-	// go to download as pdf page automatically
+	// download the pdf page automatically
 
-	setTimeout(saveSoftcopy, 1000);
+	saveSoftcopy();
 }
 
 function saveSoftcopy()
 {
 	const e = document.getElementById("main-page");
 	const options = {
-		margin: [ 0.25, 0.25, 0.25, 0.25 ],
+		margin: 0.25,
 		filename: `${ sectionParam.toUpperCase() }_${ subjectParam.toUpperCase() }_ATTENDANCE_REPORT_${ new Date().toISOString().split('T')[0] }.pdf`,
 		// image: { type: 'jpeg', quality: 1 },
 		html2canvas: { scale: 3, useCORS: true },
